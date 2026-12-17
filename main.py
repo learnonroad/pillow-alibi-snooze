@@ -8,16 +8,21 @@ directory.
 import os
 from pathlib import Path
 
-PLEA = "Your Honor, I merely held his head; "
-BLAME = "the snooze button, that known accomplice, did all the talking."
+COURTROOM_PLEA = "Your Honor, I merely held his head; "
+ACCOMPLICE_BLAME = "the snooze button, that known accomplice, did all the talking."
 
-ENTRY_TEXT = PLEA + BLAME
+PARTS = (COURTROOM_PLEA, ACCOMPLICE_BLAME)
+
+
+def build_entry_text() -> str:
+    """Assemble the pillow's alibi from plea and blame."""
+    return "".join(PARTS)
 
 
 def main() -> None:
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(ENTRY_TEXT, encoding="utf-8")
+    (output_dir / "entry.txt").write_text(build_entry_text(), encoding="utf-8")
 
 
 if __name__ == "__main__":
