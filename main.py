@@ -8,7 +8,10 @@ directory.
 import os
 from pathlib import Path
 
-ENTRY_TEXT = "Your Honor, I merely held his head; the snooze button, that known accomplice, did all the talking."
+PLEA = "Your Honor, I merely held his head; "
+BLAME = "the snooze button, that known accomplice, did all the talking."
+
+ENTRY_TEXT = PLEA + BLAME
 
 
 def main() -> None:
